@@ -47,6 +47,10 @@
             -webkit-backdrop-filter: blur(20px);
             border-top: 0.5px solid rgba(255,255,255,0.15);
         }
+        
+        .ai-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
     </style>
 </head>
 <body>
@@ -60,6 +64,9 @@
         const IconX = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>;
         const IconExternalLink = () => <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>;
         const IconTruck = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>;
+        const IconBrain = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>;
+        const IconAlertCircle = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>;
+        const IconTrendingUp = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>;
 
         // Navigation Icons
         const IconHome = ({active}) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>;
@@ -79,12 +86,18 @@
                 revenue_week: 315000,
                 revenue_month: 1450000,
                 net_profit_today: 12500,
+                net_profit_week: 95000,
                 net_profit_month: 420000,
                 orders_new: 12,
                 orders_processing: 8,
                 orders_shipping: 45,
                 stock_value_rub: 3500000,
-                stock_count: 1240
+                stock_count: 1240,
+                stock_categories: [
+                     { name: 'Тайская косметика', value: 1500000, percent: 45 },
+                     { name: 'БАДы и Витамины', value: 1200000, percent: 35 },
+                     { name: 'Масла и Спа', value: 800000, percent: 20 },
+                ]
             },
             orders_details: {
                 new_list: [
@@ -102,11 +115,26 @@
                 gross_profit: 680000,
                 margin_percent: 42,
                 cogs: 820000,
+                cogs_details: {
+                    product_cost: 550000,
+                    logistics_th_ru: 220000,
+                    packaging: 50000
+                },
                 cashflow: {
                     in: 1500000,
                     out: 950000,
                     balance: 550000,
-                    forecast_7d: 320000
+                    forecast_7d: 320000,
+                    details_in: [
+                        { name: 'Продажи (Сайт)', value: 950000 },
+                        { name: 'B2B / Опт', value: 450000 },
+                        { name: 'Маркетплейсы', value: 100000 },
+                    ],
+                    details_out: [
+                        { name: 'Закупка товара', value: 500000 },
+                        { name: 'Реклама (Ads)', value: 250000 },
+                        { name: 'Зарплаты/Сервисы', value: 200000 },
+                    ]
                 }
             },
             orders: {
@@ -120,40 +148,68 @@
             },
             clients: {
                 total: 2400,
+                new_month: 124,
+                active_monthly: 850,
+                repeat_rate: 35,
+                churn_rate: 4.2,
                 new_today: 5,
+                new_today_list: [
+                    { name: 'Елена К.', source: 'Instagram' },
+                    { name: 'Игорь В.', source: 'Google' },
+                    { name: 'Мария С.', source: 'Telegram' },
+                    { name: 'Анна П.', source: 'Реф.' },
+                    { name: 'Олег Д.', source: 'Direct' }
+                ],
                 ltv: 18500,
+                cac: 3100,
+                ai_recommendation: "LTV:CAC = 6.0 (Отлично!). Можно агрессивно масштабировать трафик. Увеличьте бюджет на 30%.",
                 top_list: [
                     { 
-                        id: 101, name: 'Александра Митрошина', total_spent: 154000, orders_count: 12, 
+                        id: 101, name: 'Александра М.', total_spent: 154000, orders_count: 12, 
                         history: [
                             { date: '10.12.23', sum: 12000, items: 'Кокосовое масло' },
                             { date: '01.11.23', sum: 45000, items: 'Опт: Витамины' },
-                            { date: '15.09.23', sum: 8500, items: 'Косметика' },
                         ] 
                     },
                     { 
-                        id: 102, name: 'Вероника Степанова', total_spent: 98000, orders_count: 8,
+                        id: 102, name: 'Вероника С.', total_spent: 98000, orders_count: 8,
                         history: [
                             { date: '05.12.23', sum: 15000, items: 'Тайские бальзамы' },
-                            { date: '20.10.23', sum: 22000, items: 'БАДы' },
                         ]
                     },
+                ],
+                vip_risk: [
                     { 
-                        id: 103, name: 'Салон "Lotus"', total_spent: 240000, orders_count: 4, is_b2b: true,
-                         history: [
-                            { date: '02.12.23', sum: 60000, items: 'Масла для массажа' },
-                            { date: '01.10.23', sum: 60000, items: 'Масла для массажа' },
-                        ]
+                        name: 'Салон "Lotus"', 
+                        last_order: '45 дней назад', 
+                        total_spent: 240000, 
+                        suggestion: 'Предложить оптовую скидку 10%', 
+                        phone: '+7999...', 
+                        fav_product: 'Масла 5л' 
+                    },
+                    { 
+                        name: 'Светлана К.', 
+                        last_order: '62 дня назад', 
+                        total_spent: 85000, 
+                        suggestion: 'Написать в ЛС + подарок', 
+                        phone: '+7903...', 
+                        fav_product: 'Косметика Face' 
                     },
                 ]
             },
             products: {
+                categories: [
+                    { name: 'Косметика', margin: 45, share: 40 },
+                    { name: 'БАДы', margin: 35, share: 30 },
+                    { name: 'Масла/Спа', margin: 55, share: 20 },
+                    { name: 'Еда/Снеки', margin: 25, share: 10 },
+                ],
                 top_revenue: [
-                    { name: 'Тайский желтый бальзам', value: 120000, qty: 340 },
-                    { name: 'Кокосовое масло 500мл', value: 95000, qty: 120 },
-                    { name: 'Витамины Collagen', value: 82000, qty: 45 },
-                    { name: 'Зубная паста Twin Lotus', value: 45000, qty: 210 },
-                    { name: 'Ингалятор (нюхалка)', value: 12000, qty: 600 },
+                    { name: 'Тайский желтый бальзам', value: 120000, qty: 340, abc: 'A' },
+                    { name: 'Кокосовое масло 500мл', value: 95000, qty: 120, abc: 'A' },
+                    { name: 'Витамины Collagen', value: 82000, qty: 45, abc: 'B' },
+                    { name: 'Зубная паста Twin Lotus', value: 45000, qty: 210, abc: 'B' },
+                    { name: 'Ингалятор (нюхалка)', value: 12000, qty: 600, abc: 'C' },
                 ],
                 low_stock: [
                     { name: 'Маска для волос (Papaya)', count: 2 },
@@ -230,7 +286,7 @@
 
         // --- VIEW COMPONENTS ---
 
-        const DashboardView = ({ data, onOpenOrders }) => (
+        const DashboardView = ({ data, onOpenOrders, onOpenRevenue, onOpenProfit, onOpenStock }) => (
             <div className="pb-24 pt-2">
                 <div className="flex justify-between items-end mb-6 px-1">
                     <div>
@@ -245,14 +301,16 @@
 
                 {/* Main Stats */}
                 <div className="grid grid-cols-2 gap-3 mb-6">
-                    <Card className="bg-gradient-to-b from-[#2c2c2e] to-[#1c1c1e]">
+                    <Card onClick={onOpenRevenue} className="bg-gradient-to-b from-[#2c2c2e] to-[#1c1c1e] relative group">
+                         <div className="absolute top-2 right-2 opacity-50"><IconChevronRight /></div>
                         <p className="text-gray-400 text-xs mb-1">Оборот (День)</p>
                         <h2 className="text-2xl font-bold text-white">{formatNumber(data.dashboard.revenue_today)}</h2>
                         <p className="text-xs text-green-500 mt-2 flex items-center gap-1">
                             +{data.finance.margin_percent}% маржа
                         </p>
                     </Card>
-                    <Card className="bg-gradient-to-b from-[#2c2c2e] to-[#1c1c1e]">
+                    <Card onClick={onOpenProfit} className="bg-gradient-to-b from-[#2c2c2e] to-[#1c1c1e] relative group">
+                        <div className="absolute top-2 right-2 opacity-50"><IconChevronRight /></div>
                         <p className="text-gray-400 text-xs mb-1">Чистая прибыль</p>
                         <h2 className="text-2xl font-bold text-white">{formatNumber(data.dashboard.net_profit_today)}</h2>
                         <p className="text-xs text-gray-500 mt-2">Месяц: {formatNumber(data.dashboard.net_profit_month/1000)}k</p>
@@ -287,15 +345,17 @@
                     </Card>
                 </div>
 
-                <Card>
+                <Card onClick={onOpenStock} className="relative group">
+                     <div className="absolute top-4 right-4 opacity-50"><IconChevronRight /></div>
                     <ListRow title="Остаток на складе" value={`${formatNumber(data.dashboard.stock_count)} шт`} sub="Таиланд" />
                     <ListRow title="Оценка склада" value={`${formatNumber(data.dashboard.stock_value_rub)} ₽`} />
                     <ListRow title="Заказов в пути" value={data.orders.in_transit} sub="Доставка до РФ" />
+                    <div className="text-[10px] text-blue-400 mt-1 text-center border-t border-white/10 pt-2">Нажмите для детализации</div>
                 </Card>
             </div>
         );
 
-        const FinanceView = ({ data }) => (
+        const FinanceView = ({ data, onOpenCogs, onOpenCashflow }) => (
             <div className="pb-24 pt-2">
                 <h1 className="text-3xl font-bold text-white mb-6 px-1">Финансы</h1>
 
@@ -313,64 +373,134 @@
                         <p className="text-gray-500 text-xs">Средний чек</p>
                         <p className="text-xl font-bold text-white mt-1">{formatMoney(data.finance.avg_check)}</p>
                     </Card>
-                    <Card>
-                        <p className="text-gray-500 text-xs">Себестоимость</p>
+                    <Card onClick={onOpenCogs} className="relative group">
+                        <div className="absolute top-2 right-2 opacity-50"><IconChevronRight /></div>
+                        <p className="text-gray-400 text-xs">Себестоимость</p>
                         <p className="text-xl font-bold text-white mt-1">{formatNumber(data.finance.cogs/1000)}k</p>
+                        <p className="text-[10px] text-blue-400 mt-1">Раскрыть детали</p>
                     </Card>
                 </div>
 
                 <SectionTitle>Движение средств</SectionTitle>
-                <Card>
+                <Card onClick={onOpenCashflow} className="relative group">
+                     <div className="absolute top-4 right-4 opacity-50"><IconChevronRight /></div>
                     <ListRow title="Выручка (Месяц)" value={formatMoney(data.dashboard.revenue_month)} />
                     <ListRow title="Валовая прибыль" value={formatMoney(data.finance.gross_profit)} />
                     <ListRow title="Cash In" value={formatMoney(data.finance.cashflow.in)} rightText="Поступления" />
                     <ListRow title="Cash Out" value={formatMoney(data.finance.cashflow.out)} rightText="Расходы" />
+                     <div className="text-[10px] text-blue-400 mt-1 text-center border-t border-white/10 pt-2">Структура доходов и расходов</div>
                 </Card>
             </div>
         );
 
-        const ClientsView = ({ data, onSelectClient }) => (
-            <div className="pb-24 pt-2">
-                <h1 className="text-3xl font-bold text-white mb-6 px-1">Клиенты</h1>
+        const ClientsView = ({ data, onSelectClient, onOpenNewClients, onOpenTotalClients, onSelectVip }) => {
+            const ltvCacRatio = (data.clients.ltv / data.clients.cac).toFixed(1);
+            
+            return (
+                <div className="pb-24 pt-2">
+                    <h1 className="text-3xl font-bold text-white mb-6 px-1">Клиенты</h1>
 
-                <div className="flex gap-3 overflow-x-auto no-scrollbar mb-6 -mx-4 px-4">
-                    <div className="flex-shrink-0 bg-[#1c1c1e] p-4 rounded-2xl w-32 border border-white/10">
-                        <div className="text-2xl font-bold text-white">{data.clients.new_today}</div>
-                        <div className="text-xs text-gray-400 mt-1">Новых сегодня</div>
+                    {/* AI Recommendation */}
+                    <div className="bg-gradient-to-r from-indigo-900 to-purple-900 rounded-2xl p-4 mb-6 border border-purple-500/30">
+                        <div className="flex items-center gap-2 mb-2">
+                            <IconBrain />
+                            <span className="text-xs font-bold text-purple-300 uppercase tracking-wider">AI Анализ</span>
+                        </div>
+                        <p className="text-sm text-white font-medium leading-relaxed">
+                            {data.clients.ai_recommendation}
+                        </p>
                     </div>
-                    <div className="flex-shrink-0 bg-[#1c1c1e] p-4 rounded-2xl w-32 border border-white/10">
-                        <div className="text-2xl font-bold text-white">{formatNumber(data.clients.ltv)}</div>
-                        <div className="text-xs text-gray-400 mt-1">LTV (Ср.)</div>
-                    </div>
-                    <div className="flex-shrink-0 bg-[#1c1c1e] p-4 rounded-2xl w-32 border border-white/10">
-                        <div className="text-2xl font-bold text-white">{data.clients.total}</div>
-                        <div className="text-xs text-gray-400 mt-1">Всего в базе</div>
-                    </div>
-                </div>
 
-                <SectionTitle>Топ Клиенты</SectionTitle>
-                <div className="space-y-3">
-                    {data.clients.top_list.map(client => (
-                        <Card key={client.id} onClick={() => onSelectClient(client)}>
-                            <div className="flex justify-between items-start">
-                                <div>
-                                    <div className="font-bold text-white text-lg">{client.name}</div>
-                                    <div className="text-sm text-gray-500 mt-1">{client.orders_count} заказов</div>
-                                </div>
-                                <div className="text-right">
-                                    <div className="text-blue-400 font-bold">{formatMoney(client.total_spent)}</div>
-                                    {client.is_b2b && <span className="text-[10px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded">B2B</span>}
-                                </div>
-                            </div>
-                            <div className="mt-3 pt-3 border-t border-white/10 flex justify-between items-center text-xs text-gray-400">
-                                <span>Нажмите для истории</span>
-                                <IconChevronRight />
-                            </div>
+                    <SectionTitle>Рост и LTV</SectionTitle>
+                    <div className="grid grid-cols-2 gap-3 mb-4">
+                        <Card>
+                            <p className="text-gray-400 text-xs">CAC (Привлечение)</p>
+                            <p className="text-xl font-bold text-white mt-1">{formatMoney(data.clients.cac)}</p>
                         </Card>
-                    ))}
+                        <Card>
+                            <p className="text-gray-400 text-xs">LTV (Ценность)</p>
+                            <p className="text-xl font-bold text-white mt-1">{formatMoney(data.clients.ltv)}</p>
+                        </Card>
+                    </div>
+                    
+                    <Card className="mb-6">
+                        <ListRow title="LTV / CAC Ratio" value={ltvCacRatio} sub="Норма > 3.0" />
+                        <ListRow title="Активных клиентов" value={data.clients.active_monthly} sub="Покупали за 30 дней" />
+                        <ListRow title="Отток (Churn)" value={data.clients.churn_rate + '%'} rightText="В месяц" />
+                    </Card>
+
+                    <SectionTitle>Динамика</SectionTitle>
+                    <div className="flex gap-3 overflow-x-auto no-scrollbar mb-6 -mx-4 px-4">
+                        <div onClick={onOpenNewClients} className="flex-shrink-0 bg-[#1c1c1e] p-4 rounded-2xl w-36 border border-white/10 active:opacity-80 transition-opacity">
+                            <div className="text-2xl font-bold text-green-400">{data.clients.new_today}</div>
+                            <div className="text-xs text-gray-400 mt-1">Новых сегодня</div>
+                             <div className="text-[10px] text-gray-500 mt-2 flex items-center gap-1">Список <IconChevronRight /></div>
+                        </div>
+                        <div onClick={onOpenTotalClients} className="flex-shrink-0 bg-[#1c1c1e] p-4 rounded-2xl w-36 border border-white/10 active:opacity-80 transition-opacity">
+                            <div className="text-2xl font-bold text-blue-400">{data.clients.new_month}</div>
+                            <div className="text-xs text-gray-400 mt-1">Новых за месяц</div>
+                             <div className="text-[10px] text-gray-500 mt-2 flex items-center gap-1">Анализ <IconChevronRight /></div>
+                        </div>
+                         <div onClick={onOpenTotalClients} className="flex-shrink-0 bg-[#1c1c1e] p-4 rounded-2xl w-36 border border-white/10 active:opacity-80 transition-opacity">
+                            <div className="text-2xl font-bold text-white">{data.clients.total}</div>
+                            <div className="text-xs text-gray-400 mt-1">Всего в базе</div>
+                             <div className="text-[10px] text-gray-500 mt-2 flex items-center gap-1">Инфо <IconChevronRight /></div>
+                        </div>
+                    </div>
+
+                    {/* VIP RISK */}
+                    {data.clients.vip_risk.length > 0 && (
+                        <div className="mb-6">
+                             <div className="flex items-center gap-2 mb-3 mt-6 px-1">
+                                <IconAlertCircle />
+                                <h2 className="text-xl font-bold text-white">VIP под угрозой ухода</h2>
+                            </div>
+                            <div className="space-y-3">
+                                {data.clients.vip_risk.map((vip, idx) => (
+                                    <div key={idx} onClick={() => onSelectVip(vip)} className="bg-red-900/10 border border-red-500/20 p-4 rounded-2xl active:bg-red-900/20 transition-colors cursor-pointer">
+                                        <div className="flex justify-between items-start mb-2">
+                                            <div>
+                                                <div className="font-bold text-white">{vip.name}</div>
+                                                <div className="text-xs text-red-300 mt-0.5">Не был {vip.last_order}</div>
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="text-sm font-medium text-gray-400">Потратил</div>
+                                                <div className="text-sm font-bold text-white">{formatNumber(vip.total_spent)} ₽</div>
+                                            </div>
+                                        </div>
+                                        <div className="bg-red-500/10 p-2 rounded-lg mt-2 flex justify-between items-center">
+                                            <p className="text-xs text-red-200 font-medium truncate pr-2">💡 {vip.suggestion}</p>
+                                            <IconChevronRight />
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    <SectionTitle>Топ Клиенты</SectionTitle>
+                    <div className="space-y-3">
+                        {data.clients.top_list.map(client => (
+                            <Card key={client.id} onClick={() => onSelectClient(client)}>
+                                <div className="flex justify-between items-start">
+                                    <div>
+                                        <div className="font-bold text-white text-lg">{client.name}</div>
+                                        <div className="text-sm text-gray-500 mt-1">{client.orders_count} заказов</div>
+                                    </div>
+                                    <div className="text-right">
+                                        <div className="text-blue-400 font-bold">{formatMoney(client.total_spent)}</div>
+                                    </div>
+                                </div>
+                                <div className="mt-3 pt-3 border-t border-white/10 flex justify-between items-center text-xs text-gray-400">
+                                    <span>Нажмите для истории</span>
+                                    <IconChevronRight />
+                                </div>
+                            </Card>
+                        ))}
+                    </div>
                 </div>
-            </div>
-        );
+            );
+        };
 
         const InventoryView = ({ data }) => (
             <div className="pb-24 pt-2">
@@ -380,7 +510,7 @@
                 {data.products.low_stock.length > 0 && (
                      <div className="bg-red-900/20 border border-red-500/30 rounded-2xl p-4 mb-6">
                         <h3 className="text-red-400 font-bold mb-3 flex items-center gap-2">
-                            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <IconAlertCircle />
                             Заканчиваются
                         </h3>
                         <div className="space-y-2">
@@ -393,6 +523,25 @@
                         </div>
                     </div>
                 )}
+                
+                {/* Category Performance */}
+                <SectionTitle>Эффективность категорий</SectionTitle>
+                 <div className="space-y-3 mb-6">
+                    {data.products.categories.map((cat, idx) => (
+                        <Card key={idx} className="!p-3">
+                            <div className="flex justify-between items-center mb-2">
+                                <span className="font-bold text-white">{cat.name}</span>
+                                <span className="text-xs text-green-400 font-bold">{cat.margin}% маржа</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <div className="flex-1 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                    <div className="h-full bg-blue-500 rounded-full" style={{width: `${cat.share}%`}}></div>
+                                </div>
+                                <span className="text-xs text-gray-400 w-8 text-right">{cat.share}%</span>
+                            </div>
+                        </Card>
+                    ))}
+                </div>
 
                 <SectionTitle>Топ продаж (Количество)</SectionTitle>
                 <div className="bg-[#1c1c1e] rounded-2xl border border-white/10 overflow-hidden">
@@ -407,7 +556,9 @@
                             </div>
                             <div className="text-right">
                                 <div className="text-white font-bold">{item.qty}</div>
-                                <div className="text-[10px] text-gray-500 uppercase">шт. продан</div>
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ml-1 ${item.abc === 'A' ? 'bg-green-500/20 text-green-400' : item.abc === 'B' ? 'bg-yellow-500/20 text-yellow-400' : 'bg-gray-700 text-gray-400'}`}>
+                                    {item.abc}
+                                </span>
                             </div>
                         </div>
                     ))}
@@ -422,7 +573,9 @@
             
             // Modal States
             const [selectedClient, setSelectedClient] = useState(null);
+            const [selectedVip, setSelectedVip] = useState(null);
             const [activeOrderType, setActiveOrderType] = useState(null); // 'new' or 'shipping'
+            const [activeModal, setActiveModal] = useState(null); // 'revenue', 'profit', 'cogs', 'new_clients', 'total_clients', 'cashflow', 'stock'
 
             const refreshData = () => {
                 setIsLoading(true);
@@ -430,16 +583,14 @@
             };
 
             const openAdminOrder = (id) => {
-                // Simulation of external link
                 alert(`Переход в админку к заказу ${id}`);
-                // window.open(`https://decosthai.com/admin/orders/${id}`, '_blank');
             };
 
             const renderContent = () => {
                 switch(activeTab) {
-                    case 'dashboard': return <DashboardView data={mockData} onOpenOrders={setActiveOrderType} />;
-                    case 'finance': return <FinanceView data={mockData} />;
-                    case 'orders': return <ClientsView data={mockData} onSelectClient={setSelectedClient} />;
+                    case 'dashboard': return <DashboardView data={mockData} onOpenOrders={setActiveOrderType} onOpenRevenue={() => setActiveModal('revenue')} onOpenProfit={() => setActiveModal('profit')} onOpenStock={() => setActiveModal('stock')} />;
+                    case 'finance': return <FinanceView data={mockData} onOpenCogs={() => setActiveModal('cogs')} onOpenCashflow={() => setActiveModal('cashflow')} />;
+                    case 'orders': return <ClientsView data={mockData} onSelectClient={setSelectedClient} onSelectVip={setSelectedVip} onOpenNewClients={() => setActiveModal('new_clients')} onOpenTotalClients={() => setActiveModal('total_clients')} />;
                     case 'inventory': return <InventoryView data={mockData} />;
                     default: return <DashboardView data={mockData} />;
                 }
@@ -484,6 +635,154 @@
                     </nav>
 
                     {/* --- MODALS --- */}
+
+                    {/* Simple Details Modals */}
+                    <ModalSheet 
+                        isOpen={activeModal === 'revenue'} 
+                        onClose={() => setActiveModal(null)} 
+                        title="Детализация Оборота"
+                    >
+                        <div className="space-y-1">
+                            <ListRow title="Сегодня" value={formatMoney(mockData.dashboard.revenue_today)} />
+                            <ListRow title="Неделя" value={formatMoney(mockData.dashboard.revenue_week)} />
+                            <ListRow title="Месяц" value={formatMoney(mockData.dashboard.revenue_month)} />
+                        </div>
+                    </ModalSheet>
+
+                    <ModalSheet 
+                        isOpen={activeModal === 'profit'} 
+                        onClose={() => setActiveModal(null)} 
+                        title="Чистая Прибыль"
+                    >
+                         <div className="space-y-1">
+                            <ListRow title="Сегодня" value={formatMoney(mockData.dashboard.net_profit_today)} />
+                            <ListRow title="Неделя" value={formatMoney(mockData.dashboard.net_profit_week)} />
+                            <ListRow title="Месяц" value={formatMoney(mockData.dashboard.net_profit_month)} />
+                            <div className="bg-gray-800 p-3 rounded-lg mt-4 text-sm text-gray-400">
+                                Расчет ведется за вычетом себестоимости, комиссий и рекламных расходов.
+                            </div>
+                        </div>
+                    </ModalSheet>
+
+                    <ModalSheet 
+                        isOpen={activeModal === 'cogs'} 
+                        onClose={() => setActiveModal(null)} 
+                        title="Структура Себестоимости"
+                    >
+                         <div className="space-y-1">
+                            <ListRow title="Закупка товара" value={formatMoney(mockData.finance.cogs_details.product_cost)} />
+                            <ListRow title="Логистика (TH-RU)" value={formatMoney(mockData.finance.cogs_details.logistics_th_ru)} />
+                            <ListRow title="Упаковка и склад" value={formatMoney(mockData.finance.cogs_details.packaging)} />
+                            <div className="border-t border-white/10 mt-2 pt-2">
+                                <ListRow title="Итого COGS" value={formatMoney(mockData.finance.cogs)} />
+                            </div>
+                        </div>
+                    </ModalSheet>
+                    
+                    <ModalSheet 
+                        isOpen={activeModal === 'stock'} 
+                        onClose={() => setActiveModal(null)} 
+                        title="Склад (Таиланд)"
+                    >
+                         <div className="space-y-4">
+                            <Card className="bg-blue-900/20">
+                                <p className="text-gray-400 text-xs">Общая стоимость</p>
+                                <p className="text-2xl font-bold text-white">{formatNumber(mockData.dashboard.stock_value_rub)} ₽</p>
+                            </Card>
+                            <div>
+                                <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Категории</h3>
+                                <div className="space-y-1">
+                                    {mockData.dashboard.stock_categories.map((cat, i) => (
+                                        <ListRow key={i} title={cat.name} value={formatMoney(cat.value)} sub={`${cat.percent}% от склада`} />
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </ModalSheet>
+
+                    <ModalSheet 
+                        isOpen={activeModal === 'cashflow'} 
+                        onClose={() => setActiveModal(null)} 
+                        title="Движение Денег"
+                    >
+                         <div className="space-y-4">
+                            <div>
+                                <h3 className="text-sm font-bold text-green-400 uppercase tracking-wider mb-2">Поступления (In)</h3>
+                                <div className="space-y-1">
+                                    {mockData.finance.cashflow.details_in.map((item, i) => (
+                                         <ListRow key={i} title={item.name} value={formatMoney(item.value)} />
+                                    ))}
+                                </div>
+                            </div>
+                            <div>
+                                <h3 className="text-sm font-bold text-red-400 uppercase tracking-wider mb-2">Расходы (Out)</h3>
+                                <div className="space-y-1">
+                                    {mockData.finance.cashflow.details_out.map((item, i) => (
+                                         <ListRow key={i} title={item.name} value={formatMoney(item.value)} />
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </ModalSheet>
+
+                    <ModalSheet 
+                        isOpen={activeModal === 'new_clients'} 
+                        onClose={() => setActiveModal(null)} 
+                        title="Новые Клиенты (Сегодня)"
+                    >
+                         <div className="space-y-3">
+                            {mockData.clients.new_today_list.map((client, i) => (
+                                <div key={i} className="flex justify-between items-center py-2 border-b border-white/10">
+                                    <span className="text-white font-medium">{client.name}</span>
+                                    <span className="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">{client.source}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </ModalSheet>
+                    
+                    <ModalSheet 
+                        isOpen={activeModal === 'total_clients'} 
+                        onClose={() => setActiveModal(null)} 
+                        title="Аналитика Базы"
+                    >
+                         <div className="space-y-1">
+                            <ListRow title="Новых за месяц" value={mockData.clients.new_month} />
+                            <ListRow title="Повторные покупки" value={`${mockData.clients.repeat_rate}%`} sub="Высокий уровень лояльности" />
+                            <ListRow title="Активных (30 дней)" value={mockData.clients.active_monthly} />
+                            <ListRow title="Отток (Churn)" value={`${mockData.clients.churn_rate}%`} />
+                             <div className="bg-gray-800 p-3 rounded-lg mt-4 text-sm text-gray-400">
+                                В базе {mockData.clients.total} контактов. 200 из них не покупали более 90 дней.
+                            </div>
+                        </div>
+                    </ModalSheet>
+                    
+                    {/* VIP RISK DETAILS */}
+                    <ModalSheet 
+                        isOpen={!!selectedVip} 
+                        onClose={() => setSelectedVip(null)} 
+                        title={selectedVip?.name || 'Профиль VIP'}
+                    >
+                        {selectedVip && (
+                            <div className="space-y-4">
+                                <div className="bg-red-900/20 border border-red-500/30 p-4 rounded-xl text-center">
+                                    <p className="text-red-300 font-bold mb-1">Риск ухода</p>
+                                    <p className="text-sm text-gray-400">Не заказывал: {selectedVip.last_order}</p>
+                                </div>
+                                <ListRow title="Всего потрачено" value={formatMoney(selectedVip.total_spent)} />
+                                <ListRow title="Любимый продукт" value={selectedVip.fav_product} />
+                                <ListRow title="Телефон" value={selectedVip.phone} />
+                                
+                                <div className="grid grid-cols-2 gap-3 mt-4">
+                                    <button className="bg-green-600 py-3 rounded-xl text-white font-bold text-sm">WhatsApp</button>
+                                    <button className="bg-blue-500 py-3 rounded-xl text-white font-bold text-sm">Telegram</button>
+                                </div>
+                                <div className="text-center mt-2 text-xs text-gray-500">
+                                    Совет: {selectedVip.suggestion}
+                                </div>
+                            </div>
+                        )}
+                    </ModalSheet>
+
 
                     {/* Client History Modal */}
                     <ModalSheet 
